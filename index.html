@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClearLine — Reading without barriers</title>
+<meta name="description" content="ClearLine turns any text into a calm, accessible reading experience: presets for dyslexia, low vision and focus, a reading ruler, sentence stepping, read-aloud, and a barrier scan that shows what makes text hard to read.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Crect x='18' y='30' width='64' height='10' rx='5' fill='%23ffffff' opacity='.55'/%3E%3Crect x='18' y='46' width='64' height='12' rx='6' fill='%23fbbf24'/%3E%3Crect x='18' y='64' width='44' height='10' rx='5' fill='%23ffffff' opacity='.55'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#reader-heading">Skip to the reading pane</a>
+
+<header class="site-header">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 100 100" width="30" height="30"><rect x="14" y="24" width="72" height="11" rx="5.5" fill="#ffffff" opacity=".55"/><rect x="14" y="44" width="72" height="13" rx="6.5" fill="#fbbf24"/><rect x="14" y="66" width="48" height="11" rx="5.5" fill="#ffffff" opacity=".55"/></svg></span>
+    <div>
+      <p class="brand-name">ClearLine</p>
+      <p class="brand-tag">Reading without barriers</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="btn btn-ghost" id="shortcuts-btn" aria-haspopup="dialog">
+      <i data-lucide="keyboard" aria-hidden="true"></i> Shortcuts
+    </button>
+    <button type="button" class="btn btn-ghost" id="share-btn">
+      <i data-lucide="link-2" aria-hidden="true"></i> Copy my setup link
+    </button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="reader-card" aria-labelledby="reader-heading">
+    <div class="reader-toolbar">
+      <h1 id="reader-heading" tabindex="-1">Your text, made readable</h1>
+      <div class="stepper" role="group" aria-label="Sentence stepper">
+        <button type="button" class="btn btn-icon" id="prev-sentence" aria-label="Previous sentence">
+          <i data-lucide="chevron-up" aria-hidden="true"></i>
+        </button>
+        <span class="stepper-status" id="stepper-status" aria-live="polite">Sentence 1 of 1</span>
+        <button type="button" class="btn btn-icon" id="next-sentence" aria-label="Next sentence">
+          <i data-lucide="chevron-down" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="stats-bar" id="stats-bar" aria-label="Text statistics"></div>
+
+    <div class="reader-scroll" id="reader-scroll">
+      <div class="ruler" id="ruler" hidden aria-hidden="true"></div>
+      <article class="reader" id="reader" aria-label="Reading pane"></article>
+    </div>
+
+    <div class="listen-bar" role="group" aria-label="Read aloud controls">
+      <button type="button" class="btn btn-primary" id="listen-btn">
+        <i data-lucide="play" aria-hidden="true"></i><span id="listen-label">Listen from here</span>
+      </button>
+      <button type="button" class="btn" id="pause-btn" disabled>
+        <i data-lucide="pause" aria-hidden="true"></i> Pause
+      </button>
+      <button type="button" class="btn" id="stop-btn" disabled>
+        <i data-lucide="square" aria-hidden="true"></i> Stop
+      </button>
+      <label class="voice-label" for="voice">Voice
+        <select id="voice" aria-label="Read-aloud voice"></select>
+      </label>
+      <label class="rate-label" for="rate">Speed
+        <input type="range" id="rate" min="0.6" max="1.6" step="0.1" value="1">
+        <span id="rate-value">1.0×</span>
+      </label>
+    </div>
+  </section>
+
+  <aside class="panel" aria-label="Reading settings">
+    <section class="panel-section" aria-labelledby="text-heading">
+      <h2 id="text-heading"><i data-lucide="file-text" aria-hidden="true"></i> Text</h2>
+      <label class="field-label" for="input-text">Paste any text — a notice, homework, instructions, an article.</label>
+      <textarea id="input-text" rows="6" spellcheck="false"></textarea>
+      <div class="sample-row">
+        <button type="button" class="chip chip-action" id="paste-btn">
+          <i data-lucide="clipboard-paste" aria-hidden="true"></i> Paste from clipboard
+        </button>
+        <span class="sample-hint">or drop a .txt file anywhere on the page</span>
+      </div>
+      <div class="sample-row" role="group" aria-label="Sample texts">
+        <span class="sample-label">Try a sample:</span>
+        <button type="button" class="chip" data-sample="notice">School notice</button>
+        <button type="button" class="chip" data-sample="medicine">Medicine leaflet</button>
+        <button type="button" class="chip" data-sample="story">Short story</button>
+      </div>
+    </section>
+
+    <section class="panel-section" aria-labelledby="preset-heading">
+      <h2 id="preset-heading"><i data-lucide="sliders-horizontal" aria-hidden="true"></i> One-tap presets</h2>
+      <div class="preset-grid" role="group" aria-label="Reading presets">
+        <button type="button" class="preset" data-preset="default" aria-pressed="true">
+          <i data-lucide="book-open" aria-hidden="true"></i>
+          <span class="preset-name">Everyday</span>
+          <span class="preset-desc">Balanced and calm</span>
+        </button>
+        <button type="button" class="preset" data-preset="dyslexia" aria-pressed="false">
+          <i data-lucide="align-left" aria-hidden="true"></i>
+          <span class="preset-name">Dyslexia-friendly</span>
+          <span class="preset-desc">Wide spacing, cream page</span>
+        </button>
+        <button type="button" class="preset" data-preset="lowvision" aria-pressed="false">
+          <i data-lucide="zoom-in" aria-hidden="true"></i>
+          <span class="preset-name">Low vision</span>
+          <span class="preset-desc">Extra-large, high contrast</span>
+        </button>
+        <button type="button" class="preset" data-preset="focus" aria-pressed="false">
+          <i data-lucide="crosshair" aria-hidden="true"></i>
+          <span class="preset-name">Focus</span>
+          <span class="preset-desc">One sentence at a time</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="panel-section" aria-labelledby="display-heading">
+      <h2 id="display-heading"><i data-lucide="type" aria-hidden="true"></i> Display</h2>
+
+      <div class="control">
+        <label for="font-size">Text size <span class="control-value" id="font-size-value"></span></label>
+        <input type="range" id="font-size" min="16" max="40" step="1">
+      </div>
+      <div class="control">
+        <label for="line-height">Line spacing <span class="control-value" id="line-height-value"></span></label>
+        <input type="range" id="line-height" min="1.3" max="2.4" step="0.1">
+      </div>
+      <div class="control">
+        <label for="letter-spacing">Letter spacing <span class="control-value" id="letter-spacing-value"></span></label>
+        <input type="range" id="letter-spacing" min="0" max="0.3" step="0.01">
+      </div>
+      <div class="control">
+        <label for="line-width">Line width <span class="control-value" id="line-width-value"></span></label>
+        <input type="range" id="line-width" min="34" max="80" step="2">
+      </div>
+
+      <fieldset class="control">
+        <legend>Page colours</legend>
+        <div class="swatch-row" role="group" aria-label="Page colour themes">
+          <button type="button" class="swatch swatch-paper" data-theme="paper" aria-pressed="true">Paper</button>
+          <button type="button" class="swatch swatch-cream" data-theme="cream" aria-pressed="false">Cream</button>
+          <button type="button" class="swatch swatch-dark" data-theme="dark" aria-pressed="false">Dark</button>
+          <button type="button" class="swatch swatch-contrast" data-theme="contrast" aria-pressed="false">Contrast</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="control">
+        <legend>Reading aids</legend>
+        <label class="toggle"><input type="checkbox" id="aid-bionic"> Bold word starts <span class="toggle-hint">(anchors the eye)</span></label>
+        <label class="toggle"><input type="checkbox" id="aid-ruler"> Reading ruler <span class="toggle-hint">(follows your pointer)</span></label>
+        <label class="toggle"><input type="checkbox" id="aid-focus"> Focus mode <span class="toggle-hint">(dims other sentences)</span></label>
+      </fieldset>
+      <button type="button" class="btn btn-ghost btn-small" id="reset-btn">
+        <i data-lucide="rotate-ccw" aria-hidden="true"></i> Reset saved settings
+      </button>
+    </section>
+
+    <section class="panel-section" aria-labelledby="scan-heading">
+      <h2 id="scan-heading"><i data-lucide="scan-search" aria-hidden="true"></i> Barrier scan</h2>
+      <p class="scan-intro">What makes this text hard to read? Tap a finding to jump to it.</p>
+      <div id="scan-results"></div>
+    </section>
+  </aside>
+</main>
+
+<footer class="site-footer">
+  <p>ClearLine has no server and makes no third-party requests — reading, scanning, and settings stay in your browser.
+     Read-aloud prefers an on-device voice; network voices are labelled, because they send spoken text to your browser provider.
+     Built for Hack4Service: AcessHack · SDG 4 Quality Education · SDG 10 Reduced Inequalities</p>
+</footer>
+
+<dialog id="shortcuts-dialog" aria-labelledby="shortcuts-title">
+  <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+  <table>
+    <tbody>
+      <tr><th scope="row"><kbd>J</kbd> / <kbd>↓</kbd></th><td>Next sentence</td></tr>
+      <tr><th scope="row"><kbd>K</kbd> / <kbd>↑</kbd></th><td>Previous sentence</td></tr>
+      <tr><th scope="row"><kbd>L</kbd></th><td>Listen from current sentence / stop</td></tr>
+      <tr><th scope="row"><kbd>F</kbd></th><td>Toggle focus mode</td></tr>
+      <tr><th scope="row"><kbd>R</kbd></th><td>Toggle reading ruler</td></tr>
+      <tr><th scope="row"><kbd>?</kbd></th><td>This list</td></tr>
+    </tbody>
+  </table>
+  <form method="dialog"><button type="submit" class="btn btn-primary">Close</button></form>
+</dialog>
+
+<p class="visually-hidden" role="status" id="announcer"></p>
+
+<script src="vendor/lucide.min.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
